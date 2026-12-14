@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  台帳の下書きを毎朝 8 時 5 分に作る(2026-12-15)。auto/run.sh を呼ぶ。env -i で環境を空にし、HOME・USER・PATH などだけ渡す。
+  入れ方: cp auto/local.daicho.draft.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.daicho.draft.plist
+  外し方: launchctl bootout gui/$(id -u)/local.daicho.draft
+  眠っていて呼べなかった分は、起きた時に 1 回呼ばれる。
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.daicho.draft</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/env</string>
+    <string>-i</string>
+    <string>HOME=/Users/shogokomatsuzaki</string>
+    <string>USER=shogokomatsuzaki</string>
+    <string>LOGNAME=shogokomatsuzaki</string>
+    <string>SHELL=/bin/zsh</string>
+    <string>PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <string>LANG=en_US.UTF-8</string>
+    <string>/bin/bash</string>
+    <string>/Users/shogokomatsuzaki/Project/自動化チャンネル/X発信_失敗の台帳/daicho/auto/run.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>5</integer></dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>/Users/shogokomatsuzaki/Project/自動化チャンネル/X発信_失敗の台帳/daicho/auto/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/shogokomatsuzaki/Project/自動化チャンネル/X発信_失敗の台帳/daicho/auto/logs/launchd.err.log</string>
+</dict>
+</plist>

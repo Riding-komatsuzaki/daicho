@@ -1,0 +1,6 @@
+drafts/
+__pycache__/
+auto/logs/
+auto/run.lock/
+data/weekly/
+.superpowers/

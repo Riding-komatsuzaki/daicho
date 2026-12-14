@@ -1,0 +1,19 @@
+{
+ "collected": "2026-11-30〜2026-12-14",
+ "queries": 12,
+ "total": 1286,
+ "verified_official": 1282,
+ "missing": 4,
+ "with_reward_screenshot": 0,
+ "with_any_screenshot": 5,
+ "funnel": 103,
+ "substantive": 162,
+ "undecidable": 429,
+ "out_of_scope": 588,
+ "reproducible_high": 8,
+ "articles_total": 52,
+ "articles_funnel": 12,
+ "articles_substantive": 34,
+ "source_note": "候補は検索サービスで集め、1,286 件のうち 1,282 件を X 公式 API で取り直して確認(残りは削除済み)。",
+ "cost_usd": 6.41
+}

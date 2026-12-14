@@ -1,0 +1,8 @@
+[
+  {"name": "ja_撤退_0円", "query": "(撤退 OR 稼げなかった OR \"0円\" OR 収益化できず) (AI OR 生成) (動画 OR ショート OR YouTube OR TikTok) lang:ja -filter:replies", "type": "Latest"},
+  {"name": "ja_検証_本数", "query": "(検証 OR 試した) (本 OR 日) (AI動画 OR Seedance OR Veo OR Kling OR Sora) 収益 lang:ja -filter:replies", "type": "Latest"},
+  {"name": "ja_赤字_やめた", "query": "(赤字 OR やめた OR 止めた OR 収益化停止) (AI動画 OR AI副業 OR 顔出しなし) lang:ja -filter:replies", "type": "Latest"},
+  {"name": "en_quit_failed", "query": "(quit OR failed OR \"$0\" OR demonetized) (\"AI video\" OR faceless) (YouTube OR TikTok) lang:en -filter:replies", "type": "Latest"},
+  {"name": "en_tested_videos", "query": "(tested OR tried OR experiment) (videos OR shorts) (\"AI video\" OR Seedance OR Veo OR Kling OR Sora) (revenue OR RPM OR earned) lang:en -filter:replies", "type": "Latest"},
+  {"name": "en_lost_money", "query": "(\"lost money\" OR \"no sales\" OR \"zero clicks\" OR \"gave up\") (\"AI video\" OR faceless OR \"AI content\") lang:en -filter:replies", "type": "Latest"}
+]
