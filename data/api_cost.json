@@ -11,6 +11,18 @@
    "service": "twitterapi",
    "usd": 0.027,
    "note": "週次収集 2026-W51"
+  },
+  {
+   "day": "2026-12-15",
+   "service": "twitterapi",
+   "usd": 0.0484,
+   "note": "参考プロフィール収集"
+  },
+  {
+   "day": "2026-12-15",
+   "service": "twitterapi",
+   "usd": 0.0028,
+   "note": "参考固定投稿"
   }
  ]
 }
