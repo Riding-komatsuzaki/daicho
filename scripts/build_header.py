@@ -1,6 +1,6 @@
 """X のヘッダー画像(1500×500)を、台帳の数字から作る。Pillow と macOS のヒラギノを使う。
 使い方: python3 scripts/build_header.py [--today YYYY-MM-DD] [--out docs/header.png]
-数字の出どころ: data/count_daily.json(累計)、data/daicho.csv(行数・得た金額)、data/chousa.json(画面つきの件数)。
+数字の出どころ: data/daicho.csv(行数・得た金額)、data/chousa.json(画面つきの件数)。
 左下はプロフィール写真が重なるので空けておく。
 """
 import argparse
@@ -18,6 +18,7 @@ from scripts.build_site import _yen  # noqa: E402
 W, H = 1500, 500
 BG, INK, SUB, NAVY = (244, 244, 242), (26, 26, 26), (90, 90, 90), (31, 42, 68)
 FONT_DIR = pathlib.Path("/System/Library/Fonts")
+HEADLINE = ["AI で稼ぐ投稿を、", "毎日 1,000 件数えています。"]
 
 
 def _font(weight: str, size: int) -> ImageFont.FreeTypeFont:
@@ -27,24 +28,19 @@ def _font(weight: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(cands[0]), size)
 
 
-def headline(total: int) -> str:
-    return "AI で稼ぐ投稿を、毎日 1,000 件数えています。"
-
-
 def fuda_lines(rows: list[dict], screens: int) -> list[str]:
     earned = sum(_yen(r.get("earned_yen", "")) for r in rows)
     proven = sum(1 for r in rows if r.get("evidence") == "画面あり" and _yen(r.get("earned_yen", "")) > _yen(r.get("cost_yen", "")))
     return [f"台帳 {len(rows)} 行", f"得た金額 計 {earned:,} 円", f"得た金額 > 費用: まだ {proven} 行"]
 
 
-def render_header(total: int, rows: list[dict], screens: int) -> Image.Image:
+def render_header(rows: list[dict], screens: int) -> Image.Image:
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    # 左: 何の人か → 見出し 2 行 → 累計
-    d.text((80, 62), "AI副業のリアルを公開", font=_font("6", 32), fill=NAVY)
-    d.text((80, 112), "AI で稼ぐ投稿を、", font=_font("8", 60), fill=INK)
-    d.text((80, 190), "毎日 1,000 件数えています。", font=_font("8", 60), fill=INK)
-    d.text((80, 290), f"累計 {total:,} 件。2026-12-14 から数えています。", font=_font("4", 28), fill=SUB)
+    # 左: 何の人か → 見出し 2 行(右の札と上下の中心をそろえる)
+    d.text((80, 100), "AI副業のリアルを公開", font=_font("6", 34), fill=NAVY)
+    for i, line in enumerate(HEADLINE):
+        d.text((80, 158 + i * 80), line, font=_font("8", 60), fill=INK)
     # 右: 「報酬の画面」の札(この分野の定番は報酬額のスクショ。同じ形で 0 件を見せる)
     cx0, cy0, cx1, cy1 = 960, 52, 1420, 350
     d.rounded_rectangle((cx0 + 6, cy0 + 8, cx1 + 6, cy1 + 8), radius=18, fill=(214, 214, 210))
@@ -73,14 +69,11 @@ def main() -> None:
     ap.add_argument("--out", default=str(io.ROOT / "docs" / "header.png"))
     a = ap.parse_args()
     rows = io.read_csv(io.DATA / "daicho.csv", io.DAICHO_COLUMNS)
-    p = io.DATA / "count_daily.json"
-    log = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"base": 1286, "days": []}
-    total = int(log.get("base", 0)) + sum(int(x.get("collected") or 0) for x in log.get("days", []))
     chousa = json.loads((io.DATA / "chousa.json").read_text(encoding="utf-8"))
-    im = render_header(total, rows, int(chousa.get("with_reward_screenshot", 0)))
+    im = render_header(rows, int(chousa.get("with_reward_screenshot", 0)))
     pathlib.Path(a.out).parent.mkdir(exist_ok=True)
     im.save(a.out)
-    print(f"{a.out} を書きました(累計 {total:,} 件、台帳 {len(rows)} 行)")
+    print(f"{a.out} を書きました(台帳 {len(rows)} 行)")
 
 
 if __name__ == "__main__":
