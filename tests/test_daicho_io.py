@@ -86,3 +86,11 @@ class TestBannedNormalization(unittest.TestCase):
         self.assertTrue(io.validate_kouho_row(dict(ok, source_url="javascript:alert(1)")))
         self.assertTrue(io.validate_kouho_row(dict(ok, method="〇〇講座 で 40 本")))
         self.assertTrue(io.validate_kouho_row(dict(ok, method="")))
+
+
+class CsvSafeTest(unittest.TestCase):
+    def test_formula_prefix_is_neutralised(self):
+        from scripts.daicho_io import csv_safe
+        for bad in ["=1+1", "+1", "-1", "@SUM", "\tx", "\rx", "＝1", "＋1", "－1", "＠x"]:
+            self.assertTrue(csv_safe(bad).startswith("'"), bad)
+        self.assertEqual(csv_safe("ふつうの文"), "ふつうの文")

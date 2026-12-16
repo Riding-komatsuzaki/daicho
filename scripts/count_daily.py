@@ -34,7 +34,7 @@ def reward_candidates(posts: list[dict]) -> list[dict]:
         if url in seen or not _has_media(p) or not REWARD_RE.search(text) or not AMOUNT_RE.search(text):
             continue
         seen.add(url)
-        out.append({"url": url, "text": HANDLE_RE.sub("", text)[:80].strip(), "created": (p.get("created") or "")[:10]})
+        out.append({"url": url, "text": io.csv_safe(HANDLE_RE.sub("", text)[:80].strip()), "created": (p.get("created") or "")[:10]})
     return out
 
 

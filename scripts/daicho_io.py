@@ -110,3 +110,11 @@ def validate_kouho_row(row: dict) -> list[str]:
         problems.append("source_url は https://x.com/... か https://twitter.com/... だけ")
     problems.extend(_banned_in_cells(row))
     return problems
+
+
+def csv_safe(text: str) -> str:
+    """他人の投稿本文を CSV に書くとき、表計算ソフトが式として実行しないように先頭を無害にする。"""
+    text = str(text or "")
+    if text.startswith(("=", "+", "-", "@", "\t", "\r", "＝", "＋", "－", "＠")):
+        return "'" + text
+    return text

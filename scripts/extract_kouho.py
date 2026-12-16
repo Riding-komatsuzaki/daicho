@@ -33,7 +33,7 @@ def extract_kouho(posts: list[dict]) -> list[dict]:
         seen.add(url)
         method = HANDLE_RE.sub("", text)  # ハンドルは残さない
         method = re.sub(r"^[^\w\u3040-\u9fff]+", "", method).strip()[:40]  # 先頭の絵文字・記号を落とす
-        rows.append({"method": method, "source_url": url, "cost_estimate": "", "conditions": "",
+        rows.append({"method": io.csv_safe(method), "source_url": url, "cost_estimate": "", "conditions": "",
                      "can_try": "", "votes": "", "added": (p.get("created") or "")[:10]})
     return rows
 
