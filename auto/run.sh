@@ -43,12 +43,14 @@ if ! python3 scripts/build_site.py --today "$TODAY" >> "$DAYLOG" 2>&1; then
   log "ページ生成失敗。commit しない"; exit 1
 fi
 
+python3 scripts/build_header.py --today "$TODAY" >> "$DAYLOG" 2>&1 || log "ヘッダー画像は作れなかった(続ける)"
+
 if ! python3 scripts/draft_daily.py --today "$TODAY" >> "$DAYLOG" 2>&1; then
   notify "下書きが作れません" "auto/logs/$TODAY.log を見てください"; log "下書き失敗"; exit 1
 fi
 
 # この仕事が作るファイルだけを commit する(台帳 daicho.csv は持ち主が手で commit する)
-GEN="data/draft_log.json data/api_cost.json data/count_daily.json docs/index.html"
+GEN="data/draft_log.json data/api_cost.json data/count_daily.json docs/index.html docs/header.png"
 if ! git diff --quiet -- $GEN; then
   git add $GEN && git commit -q -m "chore: 台帳 $TODAY" && log "commit した(push は持ち主)"
 fi
