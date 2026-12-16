@@ -9,7 +9,7 @@
 3. `git add data/daicho.csv docs/index.html && git commit && git push`。
 
 ## 候補の承認
-週 1 回、`data/weekly/kouho_pending.csv`(非公開)に候補の下書きが溜まる。手法名を一般名に書き直して `data/kouho.csv` に移す。土曜の投稿はここから作られる。
+毎日、`data/weekly/kouho_pending.csv`(非公開)に候補の下書きが溜まる(収集は `scripts/daily_collect.sh`、件数は `data/count_daily.json`)。手法名を一般名に書き直して `data/kouho.csv` に移す。土曜の投稿はここから作られる。
 
 ## 週報の入れ方
 水曜の朝までに `data/shuho.csv` に 1 行(week, videos, cost_yen, views, clicks, earned_yen, changed, hours)。

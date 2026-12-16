@@ -1,6 +1,6 @@
-"""週 1 の収集結果(JSONL)から「次の実験の候補」の下書き行を作り、data/weekly/kouho_pending.csv(非公開、.gitignore)に足す。
+"""毎日の収集結果(JSONL)から「次の実験の候補」の下書き行を作り、data/weekly/kouho_pending.csv(非公開、.gitignore)に足す。
 持ち主が手法名を一般名に書き直して data/kouho.csv(公開)に移す。他人の本文の断片は公開側に入れない。
-使い方: python3 scripts/extract_kouho.py --posts data/weekly/2026-W51.jsonl
+使い方: python3 scripts/extract_kouho.py --posts data/weekly/2026-12-16.jsonl
 """
 import argparse
 import json

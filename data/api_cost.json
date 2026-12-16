@@ -23,6 +23,12 @@
    "service": "twitterapi",
    "usd": 0.0028,
    "note": "参考固定投稿"
+  },
+  {
+   "day": "2026-12-16",
+   "service": "twitterapi",
+   "usd": 0.1486,
+   "note": "毎日の収集 2026-12-16"
   }
  ]
 }

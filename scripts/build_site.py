@@ -58,7 +58,7 @@ def _daicho_table(rows: list[dict]) -> str:
 
 def _kouho_table(rows: list[dict]) -> str:
     if not rows:
-        return "<p>まだありません。週 1 回、投稿から拾って足します。</p>"
+        return "<p>まだありません。毎日の収集から拾って足します。</p>"
     out = ["<div class=wrap><table><thead><tr>" + "".join(f"<th>{h}</th>" for h in KOUHO_HEAD) + "</tr></thead><tbody>"]
     for r in rows:
         cells = [e(r.get("method")), e(r.get("cost_estimate")), e(r.get("conditions")), e(r.get("can_try")),
@@ -81,11 +81,16 @@ def _md_paragraphs(md: str) -> str:
     return "\n".join(parts)
 
 
-def render(daicho_rows: list[dict], kouho_rows: list[dict], notice_md: str, today: str) -> str:
+def render(daicho_rows: list[dict], kouho_rows: list[dict], notice_md: str, today: str, count: dict | None = None) -> str:
     n = len(daicho_rows)
     screen = sum(1 for r in daicho_rows if r.get("evidence") == "画面あり")
     earned = sum(_yen(r.get("earned_yen", "")) for r in daicho_rows)
     fuda = f"台帳 {n} 行 / 得た金額 計 {earned:,} 円 / 画面あり {screen} 行"
+    count_line = ""
+    if count:
+        count_line = (f"<p class=count>数えた投稿 累計 {int(count.get('total', 0)):,} 件(今日 {int(count.get('today', 0)):,} 件)。"
+                      f"そのうち報酬まで画面で示したと確認できたもの {int(count.get('screens', 0)):,} 件"
+                      f"(確認待ち {int(count.get('pending', 0)):,} 件)。</p>")
     notice = _md_paragraphs(notice_md)
     if "消してほしい" not in notice:
         notice += f"\n<p>{e(DELETE_LINE)}</p>"
@@ -95,6 +100,7 @@ def render(daicho_rows: list[dict], kouho_rows: list[dict], notice_md: str, toda
 <body>
 <h1>{TITLE} {n} 行</h1>
 <div class=fuda>{e(fuda)}</div>
+{count_line}
 <p>「AI で作ったものをお金に変える」で赤字か撤退になった実数を、1 人 1 行で並べています。最後の行は、まだ誰も書いていない行です。</p>
 <h2>台帳</h2>
 {_daicho_table(daicho_rows)}
@@ -109,6 +115,22 @@ def render(daicho_rows: list[dict], kouho_rows: list[dict], notice_md: str, toda
 """
 
 
+def _count(today: str) -> dict | None:
+    """data/count_daily.json(毎日の件数)と data/chousa.json(画面つきの件数)から札の数字を作る。無ければ出さない。"""
+    import json
+    log_path, chousa_path = io.DATA / "count_daily.json", io.DATA / "chousa.json"
+    if not log_path.exists():
+        return None
+    log = json.loads(log_path.read_text(encoding="utf-8"))
+    days = log.get("days", [])
+    chousa = json.loads(chousa_path.read_text(encoding="utf-8")) if chousa_path.exists() else {}
+    last = max(days, key=lambda d: d["day"]) if days else None
+    return {"total": int(log.get("base", 0)) + sum(int(d.get("collected") or 0) for d in days),
+            "today": int(last["collected"]) if last and last["day"] == today else 0,
+            "screens": int(chousa.get("with_reward_screenshot", 0)),
+            "pending": sum(int(d.get("reward_candidates") or 0) for d in days)}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--today", default=datetime.date.today().isoformat())
@@ -121,7 +143,7 @@ def main() -> None:
     notice = (io.ROOT / "copy" / "notice.md").read_text(encoding="utf-8")
     out = io.ROOT / "docs" / "index.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(render(daicho, kouho, notice, a.today), encoding="utf-8")
+    out.write_text(render(daicho, kouho, notice, a.today, _count(a.today)), encoding="utf-8")
     print(f"{out} を書きました(台帳 {len(daicho)} 行)")
 
 

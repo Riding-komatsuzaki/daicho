@@ -1,0 +1,47 @@
+[
+  {
+    "name": "ja_AI副業",
+    "query": "(AI副業 OR \"AI 副業\" OR AIで稼ぐ OR AIで稼ぐ方法) lang:ja -filter:replies",
+    "type": "Latest"
+  },
+  {
+    "name": "ja_AI収益",
+    "query": "(AI OR ChatGPT OR 生成AI OR Claude) (収益化 OR 月収 OR 稼いだ OR 稼げる OR マネタイズ) lang:ja -filter:replies",
+    "type": "Latest"
+  },
+  {
+    "name": "ja_生成AI_副業",
+    "query": "(ChatGPT OR Claude OR 生成AI OR Gemini) (副業 OR 稼ぐ OR 収入 OR 儲か) lang:ja -filter:replies",
+    "type": "Latest"
+  },
+  {
+    "name": "ja_AI動画_稼",
+    "query": "(AI動画 OR ショート OR 顔出しなし) (稼 OR 収益 OR 再生数) lang:ja -filter:replies",
+    "type": "Latest"
+  },
+  {
+    "name": "ja_自動化_副業",
+    "query": "(自動化 OR 自動収益 OR 不労所得) (AI OR ChatGPT OR Claude) lang:ja -filter:replies",
+    "type": "Latest"
+  },
+  {
+    "name": "ja_撤退_0円",
+    "query": "(撤退 OR 稼げなかった OR \"0円\" OR 収益化できず OR 赤字 OR やめた) (AI OR 生成AI OR AI副業 OR AI動画) lang:ja -filter:replies",
+    "type": "Latest"
+  },
+  {
+    "name": "en_ai_money",
+    "query": "(\"make money with AI\" OR \"AI side hustle\" OR \"AI income\" OR \"faceless channel\") lang:en -filter:replies",
+    "type": "Latest"
+  },
+  {
+    "name": "en_ai_revenue",
+    "query": "(AI OR ChatGPT OR Claude) (revenue OR MRR OR \"passive income\" OR monetize) lang:en -filter:replies",
+    "type": "Latest"
+  },
+  {
+    "name": "en_quit_failed",
+    "query": "(quit OR failed OR \"$0\" OR demonetized OR \"lost money\" OR \"gave up\") (\"AI video\" OR faceless OR \"AI side hustle\" OR \"AI content\") lang:en -filter:replies",
+    "type": "Latest"
+  }
+]

@@ -1,10 +1,10 @@
 #!/bin/bash
 # 台帳の毎朝の仕事(2026-12-15。持ち主の決定: 日 1 本を自動下書き、投稿は手で)。
 # launchd(local.daicho.draft.plist)が毎朝 8 時 5 分に呼ぶ。claude は呼ばない。
-#   月曜なら 週 1 の収集(weekly_collect.sh)→ 毎日 台帳の検証とページ(build_site.py)→ 下書き(draft_daily.py)→ 変更があれば commit → 通知。
+#   毎日 収集と件数(daily_collect.sh)→ 台帳の検証とページ(build_site.py)→ 下書き(draft_daily.py)→ 変更があれば commit → 通知。
 #   push は持ち主が行う。止めたい時は auto/休む というファイルを置く(中身は何でもよい)。消すと戻る。
 #   bash auto/run.sh            ふだん
-#   bash auto/run.sh --weekly   曜日に関係なく週 1 の収集も回す(試し)
+#   bash auto/run.sh --no-collect   収集を飛ばす(試し)
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 AUTO="$ROOT/auto"
@@ -33,9 +33,9 @@ cd "$ROOT" || exit 1
 TODAY="$(date +%F)"
 log "開始"
 
-if [ "$(date +%u)" = "1" ] || [ "${1:-}" = "--weekly" ]; then
-  log "週 1 の収集"
-  bash scripts/weekly_collect.sh >> "$DAYLOG" 2>&1 || notify "収集で止まりました" "auto/logs/$TODAY.log を見てください"
+if [ "${1:-}" != "--no-collect" ]; then
+  log "毎日の収集"
+  bash scripts/daily_collect.sh "$TODAY" >> "$DAYLOG" 2>&1 || notify "収集で止まりました" "auto/logs/$TODAY.log を見てください"
 fi
 
 if ! python3 scripts/build_site.py --today "$TODAY" >> "$DAYLOG" 2>&1; then
@@ -48,7 +48,7 @@ if ! python3 scripts/draft_daily.py --today "$TODAY" >> "$DAYLOG" 2>&1; then
 fi
 
 # この仕事が作るファイルだけを commit する(台帳 daicho.csv は持ち主が手で commit する)
-GEN="data/draft_log.json data/api_cost.json docs/index.html"
+GEN="data/draft_log.json data/api_cost.json data/count_daily.json docs/index.html"
 if ! git diff --quiet -- $GEN; then
   git add $GEN && git commit -q -m "chore: 台帳 $TODAY" && log "commit した(push は持ち主)"
 fi
